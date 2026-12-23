@@ -9,6 +9,9 @@ This repo is a playground for my homelab.
   This is what provisions a machine and gets it running k3s.
 - `services/` — what runs on top of k3s, managed via Flux (GitOps) rather
   than Nix.
+- `infrastructure/` — cluster add-ons that `services/` depend on (currently
+  cert-manager), each pinned to an upstream release and applied by its own
+  Flux Kustomization. Upgrade by changing the version and pushing.
 - Root `flake.nix` — just the dev shell for working in this repo (`just`,
   `git`, etc.); unrelated to the systems themselves.
 - `clusters/homelab/` — Flux's entry point: its own install (`flux-system/`,

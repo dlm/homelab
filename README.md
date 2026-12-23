@@ -53,3 +53,11 @@ Initialize tailscale
 ```bash
 sudo tailscale up
 ```
+
+## Rebuilding the cluster
+
+Once k3s is up, run `flux bootstrap github` as the Flux docs describe, using
+the URL, branch and path from `clusters/homelab/flux-system/gotk-sync.yaml`.
+Then load the cluster's age key as described in `docs/secrets/recovery.md`
+("The cluster lost its key"). Until that key is loaded, the `services`
+Kustomization fails to decrypt.
